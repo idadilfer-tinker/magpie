@@ -42,6 +42,44 @@ nav a:not(.btn):hover{text-decoration:underline}
 .tnum{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion: reduce){.gw-inner{transition:none}.btn{transition:none}.cite-btn{transition:none}}
 #cz-tabs button:focus-visible,#cz-prev:focus-visible,#cz-next:focus-visible{outline:2px solid #000;outline-offset:-4px}
+
+.st{border:1px solid #474747;display:flex;flex-direction:column}
+.st-progress{height:3px;background:#2A2A27}.st-bar{display:block;height:100%;width:16.67%;background:#C3B1E3;transition:width .5s cubic-bezier(.16,1,.3,1)}
+.st-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid #474747}
+.st-tab{appearance:none;background:transparent;border:0;border-right:1px solid #474747;color:#8E9099;padding:18px 16px;min-height:64px;text-align:left;display:flex;flex-direction:column;gap:4px;cursor:pointer;font-family:inherit;transition:background-color .25s,color .25s}
+.st-tab:last-child{border-right:0}
+.st-tab:hover{color:#FCF9F2;background:#141413}
+.st-tab[aria-selected="true"]{background:#C3B1E3;color:#000}
+.st-tab.st-done{color:#C6C6C6}
+.st-tab:focus-visible{outline:2px solid #C3B1E3;outline-offset:-4px}
+.st-tab[aria-selected="true"]:focus-visible{outline-color:#000}
+.st-num{font-size:13px;line-height:16px;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.st-verb{font-size:17px;line-height:22px;font-weight:700;letter-spacing:-.01em}
+.st-stage{position:relative;min-height:340px;display:flex;flex-direction:column}
+.st-panel{flex:1;display:flex;flex-wrap:wrap;gap:24px 56px;align-items:center;padding:clamp(28px,4vw,56px)}
+.st-panel[hidden]{display:none}
+.st-panel:not([hidden]){animation:stIn .45s cubic-bezier(.16,1,.3,1)}
+@keyframes stIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.st-big{flex:0 0 auto;font-weight:700;font-size:clamp(96px,13vw,200px);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px #C3B1E3;font-variant-numeric:tabular-nums}
+.st-body{flex:1 1 380px;display:flex;flex-direction:column;gap:16px;max-width:620px}
+.st-kicker{margin:0;font-size:13px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#C3B1E3}
+.st-title{margin:0;font-weight:700;font-size:clamp(30px,3.2vw,44px);line-height:1.08;letter-spacing:-.025em;color:#FCF9F2}
+.st-line{margin:0;font-size:19px;line-height:28px;color:#C6C6C6;max-width:46ch}
+.st-flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin-top:8px}
+.st-io{border:1px solid #474747;padding:12px 16px;display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 160px}
+.st-out{background:#FCF9F2;border-color:#FCF9F2}.st-out .st-label{color:#4C4546}.st-out .st-val{color:#000}
+.st-label{font-size:11px;line-height:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8E9099}
+.st-val{font-weight:600;color:#F3F0EA}
+.st-arrow{display:flex;align-items:center;padding:0 12px;color:#C3B1E3}
+.st-nav{display:flex;border-top:1px solid #474747}
+.st-prev,.st-next{appearance:none;border:0;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:center;gap:12px;font-family:inherit;font-weight:600;font-size:15px;line-height:20px}
+.st-prev{flex:0 0 72px;background:transparent;color:#FCF9F2;border-right:1px solid #474747}
+.st-prev:disabled{color:#474747;cursor:default}
+.st-next{flex:1;background:#FCF9F2;color:#000;justify-content:space-between;padding:0 24px}
+.st-next:hover{background:#C3B1E3}.st-prev:not(:disabled):hover{background:#141413}
+.st-prev:focus-visible,.st-next:focus-visible{outline:2px solid #C3B1E3;outline-offset:-4px}
+@media (max-width:760px){.st-tabs{grid-template-columns:repeat(6,minmax(104px,1fr));overflow-x:auto;scrollbar-width:none}.st-tabs::-webkit-scrollbar{display:none}.st-tab{padding:14px 12px}.st-verb{font-size:14px}.st-arrow{transform:rotate(90deg);padding:10px 0;justify-content:center}.st-flow{flex-direction:column}.st-io{flex:0 0 auto}}
+@media (prefers-reduced-motion:reduce){.st-panel:not([hidden]){animation:none}.st-bar,.st-tab{transition:none}}
 </style>
 </head>
 <body>
@@ -122,40 +160,69 @@ nav a:not(.btn):hover{text-decoration:underline}
 <div style="max-width: 1344px; margin: 0 auto; padding: clamp(72px, 8vw, 128px) clamp(20px, 3vw, 48px); display: flex; flex-direction: column; gap: 64px;">
 <div style="display: flex; flex-wrap: wrap; gap: 24px 64px; justify-content: space-between; align-items: flex-end;">
 <h2 style="margin: 0; font-weight: 700; font-size: clamp(36px, 3.9vw, 56px); line-height: 1.07; letter-spacing: -0.025em; max-width: 680px; color: #FCF9F2;">Six stages, from founder hypothesis to product intelligence.</h2>
-<p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 28px; color: #C6C6C6;">Magpie doesn't ask you to tell AI who your customers are. It tests your assumptions in the real world, sees who actually responds, and builds an intelligence layer around them.</p>
+<p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 28px; color: #C6C6C6;">Don't tell AI who your customers are. Magpie tests your guess in the real world and learns from who responds.</p>
 </div>
-<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); border-top: 1px solid #F3F0EA;">
-<li style="padding: 28px 32px 36px 0; border-bottom: 1px solid #474747; display: flex; flex-direction: column; gap: 14px;">
-<span class="tnum" style="font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; color: #C3B1E3;">STAGE 01 · DEFINE</span>
-<h3 style="margin: 0; font-weight: 600; font-size: 26px; line-height: 32px; letter-spacing: -0.015em; color: #FCF9F2;">Challenge the hypothesis</h3>
-<p style="margin: 0; color: #C6C6C6;">Pitch your idea by text or voice note. Magpie pushes back on vague pain, scores your assumptions across six behavioural criteria, and locks testable early-adopter profiles.</p>
-</li>
-<li style="padding: 28px 32px 36px 0; border-bottom: 1px solid #474747; display: flex; flex-direction: column; gap: 14px;">
-<span class="tnum" style="font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; color: #C3B1E3;">STAGE 02 · TEST</span>
-<h3 style="margin: 0; font-weight: 600; font-size: 26px; line-height: 32px; letter-spacing: -0.015em; color: #FCF9F2;">Build the experiment</h3>
-<p style="margin: 0; color: #C6C6C6;">Turn your locked hypothesis into a live demand test—a fast experiment page with a two-step diagnostic form, UTM-tagged messaging angles, ad specs, and seeding scripts.</p>
-</li>
-<li style="padding: 28px 32px 36px 0; border-bottom: 1px solid #474747; display: flex; flex-direction: column; gap: 14px;">
-<span class="tnum" style="font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; color: #C3B1E3;">STAGE 03 · OBSERVE</span>
-<h3 style="margin: 0; font-weight: 600; font-size: 26px; line-height: 32px; letter-spacing: -0.015em; color: #FCF9F2;">See who actually shows up</h3>
-<p style="margin: 0; color: #C6C6C6;">Enrich every sign-up and compare predicted personas against real behavioural drift. Spot unexpected segments and which messaging attracts true buyers.</p>
-</li>
-<li style="padding: 28px 32px 36px 0; border-bottom: 1px solid #474747; display: flex; flex-direction: column; gap: 14px;">
-<span class="tnum" style="font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; color: #C3B1E3;">STAGE 04 · INTERVIEW</span>
-<h3 style="margin: 0; font-weight: 600; font-size: 26px; line-height: 32px; letter-spacing: -0.015em; color: #FCF9F2;">Interview high-intent matches</h3>
-<p style="margin: 0; color: #C6C6C6;">Run asynchronous WhatsApp (text or 30-second voice notes) and email interviews with your strongest matches to uncover triggers, workarounds, past spend, and blockers.</p>
-</li>
-<li style="padding: 28px 32px 36px 0; border-bottom: 1px solid #474747; display: flex; flex-direction: column; gap: 14px;">
-<span class="tnum" style="font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; color: #C3B1E3;">STAGE 05 · SYNTHESISE</span>
-<h3 style="margin: 0; font-weight: 600; font-size: 26px; line-height: 32px; letter-spacing: -0.015em; color: #FCF9F2;">Query a citation-locked panel</h3>
-<p style="margin: 0; color: #C6C6C6;">Synthesise interviews and signals into an always-on early-adopter panel. Test features, pricing, and positioning with every claim tied to verbatim quotes.</p>
-</li>
-<li style="padding: 28px 32px 36px 0; border-bottom: 1px solid #474747; display: flex; flex-direction: column; gap: 14px;">
-<span class="tnum" style="font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; color: #C3B1E3;">STAGE 06 · COMPOUND</span>
-<h3 style="margin: 0; font-weight: 600; font-size: 26px; line-height: 32px; letter-spacing: -0.015em; color: #FCF9F2;">Learn and iterate every cycle</h3>
-<p style="margin: 0; color: #C6C6C6;">After every wave, Magpie audits what drove real buyers versus noisy clicks—automatically sharpening targeting, interview questions, and your next experiment.</p>
-</li>
-</ol>
+<div class="st" data-stepper>
+<div class="st-progress" aria-hidden="true"><span class="st-bar"></span></div>
+<div role="tablist" aria-label="The six Magpie stages" class="st-tabs"><button type="button" role="tab" id="st-tab-01" aria-controls="st-panel-01" aria-selected="true" tabindex="0" class="st-tab"><span class="st-num">01</span><span class="st-verb">Define</span></button><button type="button" role="tab" id="st-tab-02" aria-controls="st-panel-02" aria-selected="false" tabindex="-1" class="st-tab"><span class="st-num">02</span><span class="st-verb">Test</span></button><button type="button" role="tab" id="st-tab-03" aria-controls="st-panel-03" aria-selected="false" tabindex="-1" class="st-tab"><span class="st-num">03</span><span class="st-verb">Observe</span></button><button type="button" role="tab" id="st-tab-04" aria-controls="st-panel-04" aria-selected="false" tabindex="-1" class="st-tab"><span class="st-num">04</span><span class="st-verb">Interview</span></button><button type="button" role="tab" id="st-tab-05" aria-controls="st-panel-05" aria-selected="false" tabindex="-1" class="st-tab"><span class="st-num">05</span><span class="st-verb">Synthesise</span></button><button type="button" role="tab" id="st-tab-06" aria-controls="st-panel-06" aria-selected="false" tabindex="-1" class="st-tab"><span class="st-num">06</span><span class="st-verb">Compound</span></button></div>
+<div class="st-stage">
+<div role="tabpanel" id="st-panel-01" aria-labelledby="st-tab-01" class="st-panel">
+<div class="st-big" aria-hidden="true">01</div>
+<div class="st-body">
+<p class="st-kicker">Stage 01 of 06 · Define</p>
+<h3 class="st-title">Challenge the hypothesis</h3>
+<p class="st-line">Pitch your idea. Magpie pushes back until your early adopter is specific and testable.</p>
+<div class="st-flow"><div class="st-io"><span class="st-label">In</span><span class="st-val">Your idea, by text or voice note</span></div><span class="st-arrow" aria-hidden="true"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 7h26M20 1l6 6-6 6"/></svg></span><div class="st-io st-out"><span class="st-label">You get</span><span class="st-val">Hypothesis scorecard</span></div></div>
+</div>
+</div>
+<div role="tabpanel" id="st-panel-02" aria-labelledby="st-tab-02" class="st-panel" hidden>
+<div class="st-big" aria-hidden="true">02</div>
+<div class="st-body">
+<p class="st-kicker">Stage 02 of 06 · Test</p>
+<h3 class="st-title">Build the experiment</h3>
+<p class="st-line">A live page and messaging angles go out to see who really responds.</p>
+<div class="st-flow"><div class="st-io"><span class="st-label">In</span><span class="st-val">Your hypothesis</span></div><span class="st-arrow" aria-hidden="true"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 7h26M20 1l6 6-6 6"/></svg></span><div class="st-io st-out"><span class="st-label">You get</span><span class="st-val">Live experiment page</span></div></div>
+</div>
+</div>
+<div role="tabpanel" id="st-panel-03" aria-labelledby="st-tab-03" class="st-panel" hidden>
+<div class="st-big" aria-hidden="true">03</div>
+<div class="st-body">
+<p class="st-kicker">Stage 03 of 06 · Observe</p>
+<h3 class="st-title">See who shows up</h3>
+<p class="st-line">Every sign-up is scored against the customer you predicted.</p>
+<div class="st-flow"><div class="st-io"><span class="st-label">In</span><span class="st-val">Real sign-ups</span></div><span class="st-arrow" aria-hidden="true"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 7h26M20 1l6 6-6 6"/></svg></span><div class="st-io st-out"><span class="st-label">You get</span><span class="st-val">Cohort drift board</span></div></div>
+</div>
+</div>
+<div role="tabpanel" id="st-panel-04" aria-labelledby="st-tab-04" class="st-panel" hidden>
+<div class="st-big" aria-hidden="true">04</div>
+<div class="st-body">
+<p class="st-kicker">Stage 04 of 06 · Interview</p>
+<h3 class="st-title">Talk to the best matches</h3>
+<p class="st-line">Short WhatsApp or email conversations with your 8 to 12 strongest leads. Always disclosed as AI.</p>
+<div class="st-flow"><div class="st-io"><span class="st-label">In</span><span class="st-val">Your top matches</span></div><span class="st-arrow" aria-hidden="true"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 7h26M20 1l6 6-6 6"/></svg></span><div class="st-io st-out"><span class="st-label">You get</span><span class="st-val">Tagged interviews</span></div></div>
+</div>
+</div>
+<div role="tabpanel" id="st-panel-05" aria-labelledby="st-tab-05" class="st-panel" hidden>
+<div class="st-big" aria-hidden="true">05</div>
+<div class="st-body">
+<p class="st-kicker">Stage 05 of 06 · Synthesise</p>
+<h3 class="st-title">Ask your panel</h3>
+<p class="st-line">Test pricing and features with a panel built only from real quotes.</p>
+<div class="st-flow"><div class="st-io"><span class="st-label">In</span><span class="st-val">Every answer and signal</span></div><span class="st-arrow" aria-hidden="true"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 7h26M20 1l6 6-6 6"/></svg></span><div class="st-io st-out"><span class="st-label">You get</span><span class="st-val">Citation-locked panel</span></div></div>
+</div>
+</div>
+<div role="tabpanel" id="st-panel-06" aria-labelledby="st-tab-06" class="st-panel" hidden>
+<div class="st-big" aria-hidden="true">06</div>
+<div class="st-body">
+<p class="st-kicker">Stage 06 of 06 · Compound</p>
+<h3 class="st-title">Get sharper every cycle</h3>
+<p class="st-line">Magpie learns what found real buyers and improves the next round.</p>
+<div class="st-flow"><div class="st-io"><span class="st-label">In</span><span class="st-val">Each finished cycle</span></div><span class="st-arrow" aria-hidden="true"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 7h26M20 1l6 6-6 6"/></svg></span><div class="st-io st-out"><span class="st-label">You get</span><span class="st-val">A smarter next cycle</span></div></div>
+</div>
+</div>
+<div class="st-nav"><button type="button" class="st-prev" aria-label="Previous stage"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button><button type="button" class="st-next"><span class="st-next-label">Next: Test</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button></div>
+</div>
+</div>
 <div style="display: flex; flex-wrap: wrap; gap: 48px 80px; padding-top: 24px;">
 <div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 28px;">
 <h3 style="margin: 0; font-weight: 700; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -0.025em; color: #FCF9F2;">People don't always say what they mean.</h3>
@@ -165,13 +232,12 @@ nav a:not(.btn):hover{text-decoration:underline}
 </figure>
 </div>
 <div style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 20px; max-width: 62ch;">
-<p style="margin: 0; font-size: 19px; line-height: 28px; color: #F3F0EA;">Like an AI tool, people can give a confident answer that isn't quite true. They guess at what they'd do, tell you what you want to hear, or ask for a solution when what they have is a need.</p>
-<p style="margin: 0; font-size: 19px; line-height: 28px; color: #C6C6C6;">Early adopters are different. They're the enthusiasts and tinkerers, often people who think differently, who live with the problem and can talk about it in depth. Their insight is gold, but it doesn't always arrive as a neat sentence.</p>
-<p style="margin: 0; font-size: 19px; line-height: 28px; color: #C6C6C6;">Generic AI personas fail for the same reason—they politely agree with whatever you pitch. Magpie is engineered to keep every insight tethered to real behaviour.</p>
+<p style="margin: 0; font-size: 19px; line-height: 28px; color: #F3F0EA;">People, like AI personas, give confident answers that aren't quite true. They tell you what you want to hear, or ask for a solution when what they have is a need.</p>
+<p style="margin: 0; font-size: 19px; line-height: 28px; color: #C6C6C6;">Early adopters live with the problem. Their insight is gold, but rarely arrives as a neat sentence. Magpie keeps every insight tied to real behaviour.</p>
 <ul style="list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid #474747;">
-<li style="padding: 16px 0; border-bottom: 1px solid #474747; display: flex; gap: 20px;"><span style="flex: 0 0 120px; font-size: 13px; line-height: 24px; font-weight: 600; letter-spacing: 0.04em; color: #C3B1E3;">ZERO-UI</span><span style="color: #F3F0EA;">Lives inside WhatsApp, Slack, or email, pushing proactive cohort alerts and opening clean, single-purpose web boards only when you need to inspect data.</span></li>
-<li style="padding: 16px 0; border-bottom: 1px solid #474747; display: flex; gap: 20px;"><span style="flex: 0 0 120px; font-size: 13px; line-height: 24px; font-weight: 600; letter-spacing: 0.04em; color: #C3B1E3;">GUARDED</span><span style="color: #F3F0EA;">Pre-send safety checks audit every prospect message before it leaves—always disclosed as AI, explicit opt-in only, instant opt-out, and zero invented promises.</span></li>
-<li style="padding: 16px 0; border-bottom: 1px solid #474747; display: flex; gap: 20px;"><span style="flex: 0 0 120px; font-size: 13px; line-height: 24px; font-weight: 600; letter-spacing: 0.04em; color: #C3B1E3;">CITED</span><span style="color: #F3F0EA;">Every claim from your synthetic panel links back to anonymised verbatim quotes. When evidence is missing, Magpie flags Low Evidence instead of guessing.</span></li>
+<li style="padding: 16px 0; border-bottom: 1px solid #474747; display: flex; gap: 20px;"><span style="flex: 0 0 120px; font-size: 13px; line-height: 24px; font-weight: 600; letter-spacing: 0.04em; color: #C3B1E3;">ZERO-UI</span><span style="color: #F3F0EA;">Works in WhatsApp, Slack or email. Boards open only when you need them.</span></li>
+<li style="padding: 16px 0; border-bottom: 1px solid #474747; display: flex; gap: 20px;"><span style="flex: 0 0 120px; font-size: 13px; line-height: 24px; font-weight: 600; letter-spacing: 0.04em; color: #C3B1E3;">GUARDED</span><span style="color: #F3F0EA;">Every message is checked before it sends. Disclosed as AI, opt-in only.</span></li>
+<li style="padding: 16px 0; border-bottom: 1px solid #474747; display: flex; gap: 20px;"><span style="flex: 0 0 120px; font-size: 13px; line-height: 24px; font-weight: 600; letter-spacing: 0.04em; color: #C3B1E3;">CITED</span><span style="color: #F3F0EA;">Every claim links to a real quote. No evidence, no guess.</span></li>
 </ul>
 </div>
 </div>
@@ -411,6 +477,20 @@ function showAtom(id){
 citeBtns.forEach(function(b){b.addEventListener('click',function(){showAtom(b.getAttribute('data-atom'))})});
 showAtom('A14');
 })();
+</script>
+<script>
+(function(){var root=document.querySelector('[data-stepper]');if(!root)return;
+var tabs=[].slice.call(root.querySelectorAll('.st-tab')),panels=[].slice.call(root.querySelectorAll('.st-panel')),
+bar=root.querySelector('.st-bar'),prev=root.querySelector('.st-prev'),next=root.querySelector('.st-next'),lab=root.querySelector('.st-next-label'),cur=0;
+var verbs=tabs.map(function(t){return t.querySelector('.st-verb').textContent});
+function go(i,focus){cur=(i+tabs.length)%tabs.length;
+tabs.forEach(function(t,k){var on=k===cur;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;t.classList.toggle('st-done',k<cur);panels[k].hidden=!on;});
+bar.style.width=((cur+1)/tabs.length*100)+'%';prev.disabled=cur===0;
+lab.textContent=cur===tabs.length-1?'Start again':'Next: '+verbs[cur+1];
+if(focus!==undefined){var tl=root.querySelector('.st-tabs'),a=tabs[cur].getBoundingClientRect(),b=tl.getBoundingClientRect();tl.scrollLeft+=a.left-b.left-(b.width-a.width)/2;}if(focus)tabs[cur].focus();}
+tabs.forEach(function(t,k){t.addEventListener('click',function(){go(k,false)});
+t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(cur+1,true)}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1,true)}else if(e.key==='Home'){e.preventDefault();go(0,true)}else if(e.key==='End'){e.preventDefault();go(tabs.length-1,true)}});});
+prev.addEventListener('click',function(){go(cur-1,false)});next.addEventListener('click',function(){go(cur+1,false)});go(0);})();
 </script>
 </body>
 </html>
